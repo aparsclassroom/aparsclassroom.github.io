@@ -1,5 +1,5 @@
 const product = "frbcom27";
-const productName = "ACS HSC 27 Final Revision Batch (FRB 27) – Arts & Commerce";
+const productName = "ACS HSC 27 & 28 - Arts & Commerce Master Course";
 const productCode = "895";
 const fix = 5000;
 const pls = 2000;
