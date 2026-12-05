@@ -112,6 +112,7 @@ function endAuthFailure() { justLoggedIn = false; hideAuthOverlay(); }
     });
     if (phoneMethodBtn) phoneMethodBtn.addEventListener('click', function () {
         showPanel(phonePanel);
+        if (window.initOtpTurnstile) window.initOtpTurnstile();
         document.getElementById('otp-phone-input').focus();
     });
     Array.prototype.forEach.call(document.querySelectorAll('.back-to-methods'), function (btn) {
@@ -464,10 +465,14 @@ function legacyCopy(text) {
 (function () {
     var API = 'https://secure.apars.shop';
     var OTP_EXPIRY = 300;
+    var TURNSTILE_SITE_KEY = '0x4AAAAAAGhEiVvDDzKVvpQM';
 
     var currentPhone = '';
     var countdown = 0;
     var countdownTimer = null;
+    var turnstileWidgetId = null;
+    var turnstileToken = '';
+    var turnstileRetryTimer = null;
 
     var phoneStep = document.getElementById('phone-step');
     var otpStep = document.getElementById('otp-step');
@@ -482,6 +487,38 @@ function legacyCopy(text) {
     var otpError = document.getElementById('otp-error');
     var countdownEl = document.getElementById('otp-countdown');
     var phoneDisplay = document.getElementById('otp-phone-display');
+    var turnstileContainer = document.getElementById('otp-turnstile');
+
+    function ensureTurnstile(attempt) {
+        if (!turnstileContainer) return;
+        if (turnstileWidgetId !== null) return;
+        if (window.turnstile && typeof window.turnstile.render === 'function') {
+            if (turnstileRetryTimer) { clearTimeout(turnstileRetryTimer); turnstileRetryTimer = null; }
+            turnstileWidgetId = window.turnstile.render(turnstileContainer, {
+                sitekey: TURNSTILE_SITE_KEY,
+                theme: 'light',
+                size: 'flexible',
+                callback: function (token) {
+                    turnstileToken = token;
+                    hideError(phoneError);
+                    hideError(otpError);
+                },
+                'expired-callback': function () { turnstileToken = ''; },
+                'error-callback': function () { turnstileToken = ''; }
+            });
+        } else if ((attempt || 0) < 50) {
+            turnstileRetryTimer = setTimeout(function () { ensureTurnstile((attempt || 0) + 1); }, 200);
+        }
+    }
+
+    function resetTurnstile() {
+        turnstileToken = '';
+        if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+            try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
+        }
+    }
+
+    window.initOtpTurnstile = function () { ensureTurnstile(0); };
 
     function showError(el, msg) { el.textContent = msg; el.style.display = 'block'; }
     function hideError(el) { el.style.display = 'none'; }
@@ -595,27 +632,37 @@ function legacyCopy(text) {
     }
 
     async function doSendOTP(phone) {
+        var errEl = (otpStep.style.display === 'block') ? otpError : phoneError;
+        if (!turnstileToken) {
+            ensureTurnstile(0);
+            showError(errEl, 'Please complete the verification check below.');
+            return;
+        }
+        var token = turnstileToken;
         setSendLoading(true);
-        hideError(phoneError);
+        hideError(errEl);
         try {
             var res = await fetch(API + '/otp/send', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone: phone })
+                body: JSON.stringify({ phone: phone, turnstileToken: token })
             });
             var data = await res.json();
             switch (data.status) {
                 case 200: showOtpStep(phone); break;
-                case 400: showError(phoneError, data.message); break;
-                case 409: showError(phoneError, data.message); break;
-                case 429: showError(phoneError, data.message); break;
-                case 500: showError(phoneError, 'Failed to send OTP. Try again.'); break;
-                default:  showError(phoneError, data.message || 'Failed to send OTP.'); break;
+                case 400: showError(errEl, data.message); break;
+                case 403: showError(errEl, data.message || 'Verification failed. Please try again.'); break;
+                case 409: showError(errEl, data.message); break;
+                case 429: showError(errEl, data.message); break;
+                case 500: showError(errEl, 'Failed to send OTP. Try again.'); break;
+                default:  showError(errEl, data.message || 'Failed to send OTP.'); break;
             }
         } catch (e) {
-            showError(phoneError, 'Network error. Please try again.');
+            showError(errEl, 'Network error. Please try again.');
+        } finally {
+            resetTurnstile();
+            setSendLoading(false);
         }
-        setSendLoading(false);
     }
 
     async function doVerifyOTP(phone, otp) {

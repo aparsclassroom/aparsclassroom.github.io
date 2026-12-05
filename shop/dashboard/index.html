@@ -71,6 +71,7 @@
     <script src="/assets/js/sweetalert.min.js"></script>
     <script src="../assets/js/script.js"></script>
     <script src="../assets/js/key.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <!-- Site Icons -->
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" href="/assets/Logo.png">
@@ -523,6 +524,7 @@
                             <div id="phoneOtpError" class="text-danger small mt-1" style="display:none;"></div>
                         </div>
                     </div>
+                    <div id="phoneChangeTurnstile" class="mt-3"></div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" id="sendPhoneOtpBtn" class="btn btn-primary">Send OTP</button>
@@ -1619,9 +1621,55 @@
         function showChangePhoneModal() {
             var API = 'https://secure.apars.shop';
             var OTP_EXPIRY = 300;
+            var TURNSTILE_SITE_KEY = '0x4AAAAAAGhEiVvDDzKVvpQM';
             var currentNewPhone = '';
             var countdown = 0;
             var countdownTimer = null;
+            var turnstileWidgetId = null;
+            var turnstileToken = '';
+            var turnstileRetryTimer = null;
+
+            function cleanupTurnstile() {
+                if (turnstileRetryTimer) { clearTimeout(turnstileRetryTimer); turnstileRetryTimer = null; }
+                turnstileToken = '';
+                if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.remove === 'function') {
+                    try { window.turnstile.remove(turnstileWidgetId); } catch (e) {}
+                }
+                turnstileWidgetId = null;
+                var el = document.getElementById('phoneChangeTurnstile');
+                if (el) el.innerHTML = '';
+            }
+
+            function ensureTurnstile(attempt) {
+                var container = document.getElementById('phoneChangeTurnstile');
+                if (!container || turnstileWidgetId !== null) return;
+                if (window.turnstile && typeof window.turnstile.render === 'function') {
+                    if (turnstileRetryTimer) { clearTimeout(turnstileRetryTimer); turnstileRetryTimer = null; }
+                    turnstileWidgetId = window.turnstile.render(container, {
+                        sitekey: TURNSTILE_SITE_KEY,
+                        theme: 'light',
+                        size: 'flexible',
+                        callback: function (token) {
+                            turnstileToken = token;
+                            hideErr('newPhoneError');
+                            hideErr('phoneOtpError');
+                        },
+                        'expired-callback': function () { turnstileToken = ''; },
+                        'error-callback': function () { turnstileToken = ''; }
+                    });
+                } else if ((attempt || 0) < 50) {
+                    turnstileRetryTimer = setTimeout(function () { ensureTurnstile((attempt || 0) + 1); }, 200);
+                }
+            }
+
+            function resetTurnstile() {
+                turnstileToken = '';
+                if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+                    try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
+                }
+            }
+
+            cleanupTurnstile();
 
             // Reset to step 1
             document.getElementById('phoneChangeStep1').style.display = 'block';
@@ -1685,15 +1733,27 @@
             }
 
             async function doSendOTP(phone) {
+                var isStep2 = document.getElementById('phoneChangeStep2').style.display === 'block';
+                var errId = isStep2 ? 'phoneOtpError' : 'newPhoneError';
+                if (!turnstileToken) {
+                    ensureTurnstile(0);
+                    showErr(errId, 'Please complete the verification check below.');
+                    return;
+                }
+                var token = turnstileToken;
                 var btn = document.getElementById('sendPhoneOtpBtn');
                 btn.disabled = true;
                 btn.textContent = 'Sending...';
-                hideErr('newPhoneError');
+                hideErr(errId);
                 try {
                     var res = await fetch(API + '/otp/send', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ phone: phone, uid: firebase.auth().currentUser.uid })
+                        body: JSON.stringify({
+                            phone: phone,
+                            uid: firebase.auth().currentUser.uid,
+                            turnstileToken: token
+                        })
                     });
                     var data = await res.json();
                     if (data.status === 200) {
@@ -1708,14 +1768,16 @@
                         hideErr('phoneOtpError');
                         startCountdown();
                     } else {
-                        showErr('newPhoneError', data.message || 'Failed to send OTP.');
+                        showErr(errId, data.message || 'Failed to send OTP.');
                         btn.disabled = false;
                         btn.textContent = 'Send OTP';
                     }
                 } catch (e) {
-                    showErr('newPhoneError', 'Network error. Please try again.');
+                    showErr(errId, 'Network error. Please try again.');
                     btn.disabled = false;
                     btn.textContent = 'Send OTP';
+                } finally {
+                    resetTurnstile();
                 }
             }
 
@@ -1780,9 +1842,13 @@
                 document.getElementById('verifyPhoneOtpBtn').disabled = this.value.length !== 6 || countdown === 0;
             };
 
-            // Clean up countdown when modal is dismissed
+            // Render Turnstile once modal is visible and clean up when dismissed
+            $('#phoneChangeModal').off('shown.bs.modal').on('shown.bs.modal', function () {
+                ensureTurnstile(0);
+            });
             $('#phoneChangeModal').off('hidden.bs.modal').on('hidden.bs.modal', function () {
                 stopCountdown();
+                cleanupTurnstile();
             });
 
             $('#phoneChangeModal').modal('show');
