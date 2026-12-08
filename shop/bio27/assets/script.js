@@ -119,12 +119,12 @@ document.getElementById('prod').innerHTML = `${productName}<br>(${Cycle})`;
 document.getElementById('prevP').innerText = fix;
 
 const hbio27CycleComboBlocks = {
-    "Cycle-1": ["829"],
-    "Cycle-2": ["830"],
-    "Cycle-3": ["829"],
-    "Cycle-4": ["830"],
-    "Cycle-5": ["829"],
-    "Cycle-6": ["830"]
+    "Cycle-1": ["829", "504"],
+    "Cycle-2": ["830", "504"],
+    "Cycle-3": ["829", "504"],
+    "Cycle-4": ["830", "504"],
+    "Cycle-5": ["829", "504"],
+    "Cycle-6": ["830", "504"]
 };
 
 function hbio27CheckPurchase(products, uid, cycle) {

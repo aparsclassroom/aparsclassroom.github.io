@@ -213,6 +213,41 @@ document.getElementById('addBooks').addEventListener('change', function () {
 });
 
  
+// Owners of the HSC 27 bundle (/shop/bundle27/math27bundle/) already have these cycles.
+const bundleBlockedProducts = {
+    "Cycle-1": ["500"],
+    "Cycle-2": ["500"],
+    "Cycle-3": ["500"],
+    "Cycle-4": ["500"],
+    "Cycle-5": ["500"],
+    "Cycle-6": ["500"]
+};
+
+function checkCycleOrBundlePurchase(requestOptions, uid) {
+    const checks = [
+        fetch(`https://${shopName}/v3/purchase/multiple/${Cycle}`, requestOptions).then(res => res.json())
+    ];
+    const bundleProducts = bundleBlockedProducts[Cycle] || [];
+    if (bundleProducts.length) {
+        checks.push(fetch(`https://${shopName}/v3/purchase/multiple`, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ products: bundleProducts, uid }),
+            redirect: 'follow'
+        }).then(res => res.json()));
+    }
+    return Promise.allSettled(checks).then(results => {
+        const bundle = results[1];
+        if (bundle && bundle.status === 'fulfilled' && bundle.value.status === 200) {
+            return bundle.value;
+        }
+        if (results[0].status === 'rejected') {
+            throw results[0].reason;
+        }
+        return results[0].value;
+    });
+}
+
 firebase.auth().onAuthStateChanged(function (e) {
     if (e) {
         var t = e.phoneNumber;
@@ -233,7 +268,7 @@ firebase.auth().onAuthStateChanged(function (e) {
             redirect: 'follow'
         };
 
-        fetch(`https://${shopName}/v3/purchase/multiple/${Cycle}`, requestOptions).then(res => res.json())
+        checkCycleOrBundlePurchase(requestOptions, e.uid)
         .then((result) => {
             if (result.status === 200) {
                 swal({

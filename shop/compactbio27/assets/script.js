@@ -76,6 +76,41 @@ function normalizePhone(phone) {
 
 
 
+// Owners of the HSC 27 bundle (/shop/bundle27/compactbio27bundle/) already have these cycles.
+const bundleBlockedProducts = {
+    "Cycle-1": ["506"],
+    "Cycle-2": ["506"],
+    "Cycle-3": ["506"],
+    "Cycle-4": ["506"],
+    "Cycle-5": ["506"],
+    "Cycle-6": ["506"]
+};
+
+function checkCycleOrBundlePurchase(requestOptions, uid) {
+    const checks = [
+        fetch(`https://${shopName2}/${productCode}/purchase/${Cycle}`, requestOptions).then(res => res.json())
+    ];
+    const bundleProducts = bundleBlockedProducts[Cycle] || [];
+    if (bundleProducts.length) {
+        checks.push(fetch(`https://${shopName2}/v3/purchase/multiple`, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ products: bundleProducts, uid }),
+            redirect: 'follow'
+        }).then(res => res.json()));
+    }
+    return Promise.allSettled(checks).then(results => {
+        const bundle = results[1];
+        if (bundle && bundle.status === 'fulfilled' && bundle.value.status === 200) {
+            return { status: 200, Invoice: bundle.value.invoices[0].invoice };
+        }
+        if (results[0].status === 'rejected') {
+            throw results[0].reason;
+        }
+        return results[0].value;
+    });
+}
+
 firebase.auth().onAuthStateChanged(function (e) {
     if (e) {
         var t = e.phoneNumber;
@@ -96,10 +131,7 @@ firebase.auth().onAuthStateChanged(function (e) {
             redirect: 'follow'
         };
 
-        fetch(`https://${shopName2}/${productCode}/purchase/${Cycle}`, requestOptions)
-            .then(response => {
-                return response.json()
-            })
+        checkCycleOrBundlePurchase(requestOptions, e.uid)
             .then(result => {
                 if (result.status === 200) {
                     swal({
