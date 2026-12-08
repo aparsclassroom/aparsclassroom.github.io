@@ -21,12 +21,67 @@ document.getElementById('nop').innerText = pls + "৳";
 document.getElementById('sprice').innerText = pls;
 document.getElementById('price').value = pls;
 
+// Block the bundle for students who already own one of its cycles/combos.
+// The list (bundleCycleBlocks) lives in each bundle's assets/info.js.
+let bundleCycleState = "pending";
+let bundleCycleConflict = Promise.resolve(null);
+
+function checkBundleCycleConflict(uid) {
+    const rules = typeof bundleCycleBlocks !== "undefined" ? bundleCycleBlocks : [];
+    const checks = rules.map(rule => fetch(rule.cycle
+        ? `https://${shopName2}/v3/purchase/multiple/${rule.cycle}`
+        : `https://${shopName2}/v3/purchase/multiple`, {
+        method: 'POST',
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products: rule.products, uid }),
+        redirect: 'follow'
+    })
+        .then(res => res.json())
+        .then(result => result.status === 200 ? rule : null)
+        .catch(() => null));
+    return Promise.all(checks).then(results => {
+        const conflict = results.find(Boolean) || null;
+        bundleCycleState = conflict || "ok";
+        return conflict;
+    });
+}
+
+function blockBundlePurchase(conflict) {
+    const moda = document.getElementById('moda');
+    if (moda) {
+        moda.removeAttribute("data-target");
+        moda.disabled = true;
+        moda.innerText = "Already Enrolled in " + conflict.name;
+    }
+    document.getElementById('buy').disabled = true;
+    if (window.jQuery) jQuery('#purchaseFrm').modal('hide');
+    swal({
+        title: "Enrollment Restricted",
+        icon: "warning",
+        text: `You are already enrolled in ${conflict.name} of this course, so you cannot purchase the bundle.`,
+        button: "Ok"
+    });
+}
+
+// Runs before the form's own submit handlers: never start a payment until the check has passed.
+document.addEventListener('submit', em => {
+    if (em.target !== document.forms['purchase'] || bundleCycleState === "ok") return;
+    em.preventDefault();
+    em.stopPropagation();
+    if (bundleCycleState === "pending") {
+        swal({ title: "Please wait", text: "Checking your enrollments, try again in a moment.", button: "Ok" });
+    } else {
+        blockBundlePurchase(bundleCycleState);
+    }
+}, true);
+
 firebase.auth().onAuthStateChanged(function(e) {
     if (e) {
         var t = e.phoneNumber;
         var namex = e.displayName;
         var mail = e.email;
         document.getElementById('uid').value = e.uid;
+        bundleCycleConflict = checkBundleCycleConflict(e.uid);
         var myHeaders = new Headers();
         myHeaders.append("Content-Type", "application/json");
         var raw = JSON.stringify({
@@ -55,6 +110,7 @@ firebase.auth().onAuthStateChanged(function(e) {
                         return location.replace(result.Invoice)
                     })
                 } else {
+                    bundleCycleConflict.then(conflict => conflict && blockBundlePurchase(conflict));
                     const form = document.forms['purchase']
                     form.addEventListener('submit', em => {
                         em.preventDefault();
@@ -124,6 +180,7 @@ firebase.auth().onAuthStateChanged(function(e) {
                     })
                 }
             }).catch(() => {
+                bundleCycleConflict.then(conflict => conflict && blockBundlePurchase(conflict));
                 const mfs = document.forms['purchase']
                 mfs.addEventListener('submit', em => {
                     em.preventDefault();
