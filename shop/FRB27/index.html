@@ -536,15 +536,21 @@
                                     style="color: rgb(26, 185, 66);"></span></span>
                         </h3>
                         <div class="justify-content-center">
-                            <p class="text-center mb-0" id="autoCoupon">
-                                <span
-                                    style="display: inline-block; background-color: #e8f5e9; color: #1e7e34; border: 1px dashed #28a745; border-radius: 1rem; padding: 4px 14px; font-size: 14px;">
-                                    <i class="fas fa-check-circle"></i> <strong id="autoCouponCode">"FRB27"</strong>
-                                    coupon applied — 500৳ discount
-                                </span>
-                            </p>
+                            <div class="text-center mt-2" id="autoCoupon">
+                                <style>
+                                    #cpnCopy { display: block; width: 100%; text-align: center; padding: 6px 10px; font-size: 0.9rem; line-height: 1.35; border: 1.5px dashed rgb(26, 185, 66); border-radius: 8px; background: rgba(26, 185, 66, 0.08); color: rgb(20, 140, 50); font-weight: 600; cursor: pointer; transition: background .2s, transform .1s; }
+                                    #cpnCopy:hover { background: rgba(26, 185, 66, 0.16); }
+                                    #cpnCopy:active { transform: scale(0.97); }
+                                    #cpnCopy:focus-visible { outline: 2px solid rgb(26, 185, 66); outline-offset: 2px; }
+                                    #cpnCopy .cpn-code { white-space: nowrap; letter-spacing: 1px; padding: 0 6px; margin: 0 2px; border-radius: 5px; background: rgb(26, 185, 66); color: #fff; }
+                                </style>
+                                <button type="button" id="cpnCopy" title="Click to copy coupon code" aria-label="Copy coupon code FRB27WBOOKS">
+                                    <i class="fas fa-tag"></i>&nbsp; Apply <span class="cpn-code" id="autoCouponCode" aria-live="polite">FRB27WBOOKS <i class="far fa-copy"></i></span>
+                                    to get ৳500 discount
+                                </button>
+                            </div>
 
-                            <button id="app" class="btn btn-block btn-outline-secondary mt-2" style="display: none;">Do
+                            <button id="app" class="btn btn-block btn-outline-secondary mt-2">Do
                                 you have any
                                 <script src="https://cdn.lordicon.com/libs/mssddfmo/lord-icon-2.1.0.js"></script>
                                 <lord-icon src="https://cdn.lordicon.com/qrbokoyz.json" trigger="loop"

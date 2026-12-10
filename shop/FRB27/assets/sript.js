@@ -30,11 +30,44 @@ function normalizePhone(phone) {
     return phone;
 }
 
-// The 500৳ discount is already applied from the backend (pls / pls2), so just show the matching coupon as applied
-function updateAutoCoupon() {
-    document.getElementById('autoCouponCode').innerText =
-        document.getElementById('addBooks').checked ? '"FRB27WBOOKS"' : '"FRB27"';
+// Show the coupon that matches the current product (with / without books); the user applies it manually
+let couponCopyTimer;
+function currentCouponCode() {
+    return document.getElementById('addBooks').checked ? 'FRB27WBOOKS' : 'FRB27';
 }
+function updateAutoCoupon() {
+    const code = currentCouponCode();
+    clearTimeout(couponCopyTimer);
+    document.getElementById('autoCouponCode').innerHTML = code + ' <i class="far fa-copy"></i>';
+    document.getElementById('cpnCopy').setAttribute('aria-label', 'Copy coupon code ' + code);
+}
+function copyCouponFallback(code) {
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { }
+    document.body.removeChild(ta);
+    return ok;
+}
+document.getElementById('cpnCopy').addEventListener('click', function () {
+    const code = currentCouponCode();
+    const done = (ok) => {
+        if (!ok) return;
+        clearTimeout(couponCopyTimer);
+        document.getElementById('autoCouponCode').innerHTML = 'Copied! <i class="fas fa-check"></i>';
+        couponCopyTimer = setTimeout(updateAutoCoupon, 2500);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(() => done(true), () => done(copyCouponFallback(code)));
+    } else {
+        done(copyCouponFallback(code));
+    }
+});
 
 // Get product code from URL and set initial state
 const urlProductCode = getProductCodeFromURL();
