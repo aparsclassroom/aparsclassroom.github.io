@@ -439,13 +439,56 @@
                                     style="color: rgb(26, 185, 66);"></span></span>
                         </h3>
                         <div class="text-center mt-2">
-                            <span
-                                style="display: inline-block; padding: 6px 14px; border: 1.5px dashed rgb(26, 185, 66); border-radius: 8px; background: rgba(26, 185, 66, 0.08); color: rgb(20, 140, 50); font-weight: 600;">
-                                <i class="fas fa-tag"></i>&nbsp; <span style="letter-spacing: 1px;">ACSFRB2027</span>
-                                coupon applied &ndash; ৳500 discount
-                            </span>
+                            <style>
+                                #cpnCopy { display: inline-block; padding: 3px 10px; font-size: 0.9rem; line-height: 1.35; border: 1.5px dashed rgb(26, 185, 66); border-radius: 8px; background: rgba(26, 185, 66, 0.08); color: rgb(20, 140, 50); font-weight: 600; cursor: pointer; transition: background .2s, transform .1s; }
+                                #cpnCopy:hover { background: rgba(26, 185, 66, 0.16); }
+                                #cpnCopy:active { transform: scale(0.97); }
+                                #cpnCopy:focus-visible { outline: 2px solid rgb(26, 185, 66); outline-offset: 2px; }
+                                #cpnCopy .cpn-code { white-space: nowrap; letter-spacing: 1px; padding: 0 6px; margin: 0 2px; border-radius: 5px; background: rgb(26, 185, 66); color: #fff; }
+                            </style>
+                            <button type="button" id="cpnCopy" title="Click to copy coupon code" aria-label="Copy coupon code ACS500">
+                                <i class="fas fa-tag"></i>&nbsp; Apply <span class="cpn-code" id="cpnCode" aria-live="polite">ACS500 <i class="far fa-copy"></i></span>
+                                to get ৳500 discount
+                            </button>
+                            <script>
+                                (function () {
+                                    var btn = document.getElementById('cpnCopy');
+                                    var chip = document.getElementById('cpnCode');
+                                    var code = 'ACS500';
+                                    var idle = chip.innerHTML;
+                                    var timer;
+                                    function fallbackCopy() {
+                                        var ta = document.createElement('textarea');
+                                        ta.value = code;
+                                        ta.setAttribute('readonly', '');
+                                        ta.style.position = 'fixed';
+                                        ta.style.opacity = '0';
+                                        document.body.appendChild(ta);
+                                        ta.select();
+                                        var ok = false;
+                                        try { ok = document.execCommand('copy'); } catch (e) { }
+                                        document.body.removeChild(ta);
+                                        return ok;
+                                    }
+                                    function done(ok) {
+                                        clearTimeout(timer);
+                                        if (!ok) return;
+                                        chip.innerHTML = 'Copied! <i class="fas fa-check"></i>';
+                                        timer = setTimeout(function () {
+                                            chip.innerHTML = idle;
+                                        }, 2500);
+                                    }
+                                    btn.addEventListener('click', function () {
+                                        if (navigator.clipboard && window.isSecureContext) {
+                                            navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(fallbackCopy()); });
+                                        } else {
+                                            done(fallbackCopy());
+                                        }
+                                    });
+                                })();
+                            </script>
                         </div>
-                        <div class="justify-content-center" style="display: none;">
+                        <div class="justify-content-center">
 
                             <button id="app" class="btn btn-block btn-outline-secondary mt-2">Do
                                 you have any
