@@ -1,11 +1,14 @@
 const vidD = document.getElementById('video');
 const clprc = document.getElementById('clprc');
-if (screen.width <= 600) {
-    clprc.classList.add('fixed-bottom');
-} else {
-    clprc.classList.remove('fixed-bottom');
-    vidD.style.position = 'sticky';
+function updateCourseLayout() {
+    const mobile = window.matchMedia('(max-width: 600px)').matches;
+    clprc.classList.toggle('fixed-bottom', mobile);
+    vidD.style.position = mobile ? '' : 'sticky';
+    document.body.style.paddingBottom = mobile ? '250px' : '';
 }
+
+updateCourseLayout();
+window.addEventListener('resize', updateCourseLayout);
 var tag = document.createElement('script');
 
 tag.src = "https://www.youtube.com/iframe_api";

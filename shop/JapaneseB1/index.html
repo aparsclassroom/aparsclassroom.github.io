@@ -115,7 +115,7 @@
             width: 20px;
             height: 20px;
             cursor: pointer;
-            accent-color: #1ab942;
+            accent-color: #c9435d;
         }
 
         .checkbox-label {
@@ -133,32 +133,40 @@
         .teachers {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px;
         }
 
         .teacher-card {
             flex: 1 1 calc(50% - 20px);
             display: flex;
             align-items: center;
-            gap: 15px;
-            padding: 10px;
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            gap: 18px;
+            min-height: 148px;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,252,248,.88));
+            border: 1px solid #eee5da;
+            border-radius: 16px;
         }
 
         .teacher-card img {
             width: 60px;
             height: 60px;
+            flex: 0 0 60px;
+            margin-left: 0;
             border-radius: 50%;
             object-fit: cover;
         }
 
         .teacher-info {
-            font-size: 15px;
+            min-width: 0;
+            font-size: 14px;
+            line-height: 1.55;
+            color: #626875;
         }
 
         .teacher-info strong {
+            margin-bottom: 2px;
+            color: var(--jp-ink);
             font-size: 16px;
             display: block;
         }
@@ -194,10 +202,11 @@
 
         body {
             background-color: var(--jp-washi);
-            /* seigaiha (wave) pattern */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23bc002d' stroke-opacity='0.05' stroke-width='1.2'%3E%3Ccircle cx='40' cy='40' r='36'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Ccircle cx='0' cy='20' r='36'/%3E%3Ccircle cx='0' cy='20' r='28'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='80' cy='20' r='36'/%3E%3Ccircle cx='80' cy='20' r='28'/%3E%3Ccircle cx='80' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 80px 40px;
-            background-repeat: repeat;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23bc002d' stroke-opacity='0.05' stroke-width='1.2'%3E%3Ccircle cx='40' cy='40' r='36'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Ccircle cx='0' cy='20' r='36'/%3E%3Ccircle cx='0' cy='20' r='28'/%3E%3Ccircle cx='0' cy='20' r='20'/%3E%3Ccircle cx='80' cy='20' r='36'/%3E%3Ccircle cx='80' cy='20' r='28'/%3E%3Ccircle cx='80' cy='20' r='20'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(ellipse at 8% 8%, rgba(201, 162, 75, .08), transparent 32%),
+                radial-gradient(ellipse at 92% 24%, rgba(188, 0, 45, .045), transparent 30%);
+            background-size: 80px 40px, auto, auto;
+            background-repeat: repeat, no-repeat, no-repeat;
         }
 
         .jp-serif {
@@ -205,8 +214,27 @@
         }
 
         .jp-hero {
+            position: relative;
+            overflow: hidden;
             text-align: center;
-            margin-bottom: 1.5rem;
+            margin: 0 auto 1.75rem;
+            max-width: 1320px;
+            padding: clamp(28px, 5vw, 54px) 20px;
+            border: 1px solid rgba(201, 162, 75, .35);
+            border-radius: 24px;
+            background: radial-gradient(ellipse at 12% 15%, rgba(255,255,255,.95), transparent 42%),
+                linear-gradient(125deg, #fff 0%, #fffaf4 52%, #f8e9e8 100%);
+            box-shadow: 0 18px 50px rgba(31, 36, 48, .08);
+        }
+
+        .jp-hero::after {
+            content: "桜";
+            position: absolute;
+            right: clamp(10px, 5vw, 70px);
+            bottom: -55px;
+            color: rgba(188, 0, 45, .055);
+            font: 180px/1 'Noto Serif JP', serif;
+            pointer-events: none;
         }
 
         .jp-hero .jp-kicker {
@@ -231,6 +259,9 @@
             color: var(--jp-ink);
             font-weight: 700;
             margin: .4rem 0;
+            font-size: clamp(1.6rem, 3vw, 2.45rem);
+            position: relative;
+            z-index: 1;
         }
 
         .jp-hanko {
@@ -275,6 +306,8 @@
             margin-bottom: 14px;
             border-bottom: 2px solid transparent;
             border-image: linear-gradient(90deg, var(--jp-red) 0 60px, rgba(201, 162, 75, .35) 60px) 1;
+            color: var(--jp-ink);
+            font-weight: 700;
         }
 
         .jp-heading .jp-heading-jp {
@@ -286,8 +319,10 @@
 
         .teacher-card {
             border: 1px solid #eadfd0 !important;
-            border-left: 4px solid var(--jp-red) !important;
-            transition: transform .2s ease, box-shadow .2s ease;
+            border-left: 1px solid #eadfd0 !important;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(31, 36, 48, .045);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
         }
 
         .teacher-card:hover {
@@ -307,11 +342,191 @@
 
         #thumb img {
             border-radius: 14px;
-            box-shadow: 0 10px 30px rgba(188, 0, 45, .18);
+            border: 5px solid rgba(255,255,255,.92);
+            box-shadow: 0 18px 40px rgba(31, 36, 48, .18);
+        }
+
+        .shopcontainer.container-fluid {
+            width: min(100% - 32px, 1480px);
+            margin: 0 auto;
+            padding: 18px 0 56px;
+        }
+
+        .main { position: relative; z-index: 2; }
+
+        .teacher-section, #module, #content, #video .contmeta {
+            background: rgba(255, 255, 255, .76);
+            border: 1px solid rgba(234, 223, 208, .58);
+            border-radius: 20px;
+            box-shadow: 0 8px 26px rgba(31, 36, 48, .035);
+        }
+
+        .teacher-section { padding: 22px; }
+
+        #module {
+            padding: 24px;
+            line-height: 1.8;
+            color: #3c414b;
+        }
+
+        #module p { margin-bottom: 1rem; }
+        #module strong { color: var(--jp-red-dark); }
+
+        #content { padding: 10px 18px 18px; }
+
+        #Faq .card {
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 75, .35);
+            border-radius: 12px;
+            box-shadow: 0 5px 16px rgba(31, 36, 48, .05);
+        }
+
+        #Faq .card-header {
+            border: 0;
+            background: linear-gradient(90deg, #fff7f4, #fffdf8);
+        }
+
+        #Faq .card-header button { color: var(--jp-ink); font-weight: 700; }
+
+        #video .contmeta {
+            margin-top: 18px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,250,244,.9));
+        }
+
+        #video .met {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 5px;
+        }
+
+        #video .met .tag {
+            height: auto;
+            min-width: 0;
+            justify-content: flex-start;
+            gap: 12px;
+            border: 1px solid rgba(226, 218, 207, .8) !important;
+            border-radius: 16px;
+            background: rgba(255,255,255,.78) !important;
+            box-shadow: 0 5px 15px rgba(31, 36, 48, .035) !important;
+            padding: 14px;
+            margin: 0;
+        }
+
+        #video .met .tag img {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            padding: 8px;
+            border-radius: 13px;
+            background: rgba(201, 162, 75, .14);
+        }
+
+        #video .met .tag:nth-child(2) img {
+            background: rgba(26, 185, 66, .1);
+        }
+
+        #video .met .tag .flt span {
+            color: #7a7f89;
+            font-size: 13px;
+        }
+
+        #video .met .tag .flt strong {
+            display: block;
+            color: var(--jp-ink);
+            font-size: 16px;
+        }
+
+        .contmeta .tag.noWrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            min-height: 64px;
+            margin: 0;
+            padding: 12px 14px;
+            border: 1px solid rgba(226, 218, 207, .75);
+            border-radius: 16px;
+            background: rgba(255,255,255,.82);
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.4;
+            box-shadow: 0 4px 13px rgba(31, 36, 48, .025);
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .contmeta .tag.noWrap:hover {
+            transform: translateY(-2px);
+            border-color: rgba(201, 162, 75, .65);
+            box-shadow: 0 9px 20px rgba(31, 36, 48, .07);
+        }
+
+        .contmeta .tag.noWrap i {
+            display: inline-flex;
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            border-radius: 12px;
+            color: var(--jp-red);
+            background: rgba(188, 0, 45, .075);
+            font-size: 16px;
+        }
+
+        .contmeta .tag.noWrap .fa-play-circle,
+        .contmeta .tag.noWrap .fa-microphone-alt { color: #a36a00; background: rgba(201, 162, 75, .16); }
+
+        .contmeta .tag.noWrap .fa-mobile-alt,
+        .contmeta .tag.noWrap .fa-file-alt { color: #447d74; background: rgba(89, 157, 143, .13); }
+
+        .contmeta .tag.noWrap .fa-book-open,
+        .contmeta .tag.noWrap .fa-users { color: #6759a8; background: rgba(117, 101, 179, .12); }
+
+        .contmeta .tag.noWrap .fa-clipboard-check { color: #387c50; background: rgba(72, 153, 95, .13); }
+
+        @media (max-width: 600px) {
+            #video .contmeta { grid-template-columns: 1fr; padding: 14px; gap: 9px; }
+            #video .met { gap: 8px; }
+            #video .met .tag { gap: 8px; padding: 10px; }
+            #video .met .tag img { width: 34px; height: 34px; flex-basis: 34px; }
+            .contmeta .tag.noWrap { min-height: 56px; padding: 9px 11px; }
+        }
+
+        @media (max-width: 400px) {
+            #video .met { grid-template-columns: 1fr; }
+        }
+
+        .hsc28-shop-header .navbar {
+            background: rgba(255,255,255,.9);
+            border-bottom: 1px solid rgba(201, 162, 75, .24);
+            backdrop-filter: blur(12px);
+        }
+
+        .hsc28-shop-header #prof {
+            border-radius: 999px;
+            background: var(--jp-red);
+            color: #fff;
+            padding: 9px 16px;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .hsc28-shop-header #prof:hover {
+            background: var(--jp-red-dark);
+            color: #fff;
+            transform: translateY(-1px);
         }
 
         #clprc.cove {
-            border-top: 4px solid var(--jp-red);
+            --jp-pricing-red: #c9435d;
+            --jp-pricing-red-deep: #ae3049;
+            border-top: 4px solid var(--jp-pricing-red);
             background: #fff linear-gradient(180deg, rgba(201, 162, 75, .08), transparent 60%);
             border-radius: 18px;
             padding: 20px !important;
@@ -328,15 +543,67 @@
             display: inline-block;
             padding: 3px 10px;
             border-radius: 999px;
-            background: rgba(26, 185, 66, .1);
+            background: rgba(212, 91, 114, .1);
+            color: var(--jp-pricing-red-deep) !important;
             font-weight: 800;
         }
 
+        #clprc del { color: #9a8584 !important; }
+
+        #addbooksdiv {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 0;
+            background-color: #fbf5e8 !important;
+            border: 1px solid rgba(201, 162, 75, .28);
+        }
+
+        #addbooksdiv .custom-checkbox {
+            flex: 0 0 22px;
+            width: 22px;
+            height: 22px;
+            margin: 0;
+        }
+
+        #addbooksdiv .checkbox-label {
+            margin: 0;
+            color: var(--jp-ink);
+            text-align: center;
+        }
+
+        #addbooksdiv .checkbox-label h6 {
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        @media (min-width: 768px) {
+            #addbooksdiv { min-height: 68px; padding: 8px 10px !important; gap: 9px; }
+            #addbooksdiv .custom-checkbox { flex-basis: 34px; width: 34px; height: 34px; }
+            #addbooksdiv .checkbox-label { font-size: 14px; }
+            #addbooksdiv .checkbox-label h6 { font-size: 1rem; line-height: 1.25; }
+        }
+
+        #moda.btn-success {
+            border-color: #c9435d !important;
+            background: linear-gradient(105deg, #ce4c65, #b93651) !important;
+            box-shadow: 0 8px 18px rgba(174, 48, 73, .17);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        #moda.btn-success:hover, #moda.btn-success:focus {
+            border-color: #a82d46 !important;
+            background: #a82d46 !important;
+            box-shadow: 0 10px 22px rgba(174, 48, 73, .22);
+            transform: translateY(-1px);
+        }
+
         #app {
-            border: 1px solid rgba(188, 0, 45, .22) !important;
+            border: 1px solid rgba(201, 162, 75, .48) !important;
             border-radius: 12px;
-            color: var(--jp-red-dark) !important;
-            background: #fff !important;
+            color: #bd4059 !important;
+            background: linear-gradient(100deg, #fff, #fffaf1) !important;
             font-weight: 700;
             transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
         }
@@ -433,6 +700,31 @@
         @media (max-width: 600px) {
             .sakura span:nth-child(n+6) { display: none; }
             .jp-coupon { font-size: 13px; padding: 6px 10px 6px 50px; }
+            .shopcontainer.container-fluid { width: min(100% - 20px, 1480px); padding-top: 10px; }
+            .jp-hero {
+                margin-bottom: 14px;
+                padding: 16px 12px;
+                border-radius: 18px;
+            }
+            .jp-hero .jp-kicker { gap: 7px; font-size: 12px; letter-spacing: .18em; }
+            .jp-hero .jp-kicker::before, .jp-hero .jp-kicker::after { width: 24px; }
+            .jp-hero h3 { margin: 5px 0 8px; font-size: clamp(1.35rem, 6vw, 1.75rem); line-height: 1.18; }
+            .jp-hanko { width: 34px; height: 34px; margin-left: 4px; font-size: 10px; }
+            .jp-hero .jp-sub { margin: 0 0 8px; font-size: 14px; line-height: 1.35; }
+            .jp-pill { max-width: 100%; padding: 5px 10px; font-size: 11px; line-height: 1.3; }
+            .teacher-section, #module { padding: 16px; }
+            .teacher-card { min-height: 0; padding: 15px; gap: 14px; }
+            .teacher-card img { width: 54px; height: 54px; }
+            #content { padding: 8px 12px 14px; }
+            #video .contmeta { padding: 12px; }
+            #thumb img { border-width: 3px; border-radius: 12px; }
+            #clprc.cove { margin-top: 16px; padding: 16px !important; border-radius: 16px; }
+            #clprc h3 { font-size: 1.4rem; }
+            #clprc #nop { padding: 2px 8px; }
+            #addbooksdiv { min-height: 84px; padding: 12px !important; gap: 10px; }
+            #addbooksdiv .checkbox-label { font-size: 14px; }
+            #addbooksdiv .checkbox-label h6 { font-size: 1rem; }
+            #moda.btn-success { min-height: 54px; font-size: 1.05rem; }
         }
     </style>
     <!-- Shop Scripts -->
@@ -691,21 +983,21 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Live Classes from Japan
+                        <div class="tag noWrap"><i class="fas fa-video" aria-hidden="true"></i> Live Classes from Japan
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Pre-recorded Lessons
+                        <div class="tag noWrap"><i class="fas fa-play-circle" aria-hidden="true"></i> Pre-recorded Lessons
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Native-Speaker Audio &amp; Video
+                        <div class="tag noWrap"><i class="fas fa-microphone-alt" aria-hidden="true"></i> Native-Speaker Audio &amp; Video
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Learning App (ACS App)
+                        <div class="tag noWrap"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Learning App (ACS App)
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Exclusive Course Book
+                        <div class="tag noWrap"><i class="fas fa-book-open" aria-hidden="true"></i> Exclusive Course Book
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Regular Quizzes &amp; Practice
+                        <div class="tag noWrap"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Regular Quizzes &amp; Practice
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Lecture Sheets
+                        <div class="tag noWrap"><i class="fas fa-file-alt" aria-hidden="true"></i> Lecture Sheets
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-check-circle"></i>&nbsp; Private Learner Community
+                        <div class="tag noWrap"><i class="fas fa-users" aria-hidden="true"></i> Private Learner Community
                         </div>
                         <div class="text-center" style="display: none;">
                             <button id="routine" class="btn btn-outline-primary mb-2"><i
@@ -724,14 +1016,10 @@
                                     style="color: rgb(26, 185, 66);"></span></span>
                         </h3>
                         <div class="justify-content-center">
-                            <div id="couponHint" class="jp-coupon bangla" style="display: none;">
-                                কুপন <span class="copy-coupon" data-coupon="OPEARL1000" title="Copy">OPEARL1000</span> ব্যবহার করলে
-                                বইসহ পুরো কোর্স মাত্র <strong style="color: #bc002d;">১৫,০০০ টাকা!</strong>
-                            </div>
                             <button id="app" class="btn btn-block btn-outline-secondary mt-2">Do you have any
                                 <script src="https://cdn.lordicon.com/libs/mssddfmo/lord-icon-2.1.0.js"></script>
                                 <lord-icon src="https://cdn.lordicon.com/qrbokoyz.json" trigger="loop"
-                                    colors="primary:#121331,secondary:#08a88a" style="width:25px;height:25px">
+                                    colors="primary:#bc002d,secondary:#c9a24b" style="width:25px;height:25px">
                                 </lord-icon> Coupon ?
                             </button>
                             <div id="cup">
@@ -749,7 +1037,7 @@
                             style="background-color: rgb(238, 245, 237); padding: 10px; margin-top: 10px; margin-bottom: 5px; border-radius: 1rem;">
                             <input class="custom-checkbox" type="checkbox" id="addBooks" checked>
                             <label class="checkbox-label" for="addBooks">
-                                <h6>Add Course Book (+250 TK) <span class="delivery-icon">🏠</span> <br>&nbsp; (Delivery
+                                <h6>Add Course Book (+750 TK) <span class="delivery-icon">🏠</span> <br>&nbsp; (Delivery
                                     Charge
                                     included) </h6>
                             </label>
