@@ -9,6 +9,25 @@ function updateCourseLayout() {
 
 updateCourseLayout();
 window.addEventListener('resize', updateCourseLayout);
+
+const teacherCarousel = document.querySelector('.jp-teacher-swiper');
+if (teacherCarousel && window.Swiper) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new Swiper(teacherCarousel, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: true,
+        speed: 7000,
+        freeMode: { enabled: true, momentum: false },
+        allowTouchMove: true,
+        autoplay: prefersReducedMotion ? false : {
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true
+        }
+    });
+}
+
 var tag = document.createElement('script');
 
 tag.src = "https://www.youtube.com/iframe_api";

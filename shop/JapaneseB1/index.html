@@ -340,6 +340,25 @@
             font-size: 14px;
         }
 
+        .jp-teacher-swiper {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            padding: 4px 2px 12px;
+        }
+
+        .jp-teacher-swiper .swiper-wrapper {
+            align-items: stretch;
+            transition-timing-function: linear !important;
+        }
+
+        .jp-teacher-swiper .teacher-card.swiper-slide {
+            flex: 0 0 320px;
+            width: 320px;
+            height: auto;
+            min-height: 148px;
+        }
+
         #thumb img {
             border-radius: 14px;
             border: 5px solid rgba(255,255,255,.92);
@@ -715,6 +734,7 @@
             .teacher-section, #module { padding: 16px; }
             .teacher-card { min-height: 0; padding: 15px; gap: 14px; }
             .teacher-card img { width: 54px; height: 54px; }
+            .jp-teacher-swiper .teacher-card.swiper-slide { flex-basis: 280px; width: 280px; }
             #content { padding: 8px 12px 14px; }
             #video .contmeta { padding: 12px; }
             #thumb img { border-width: 3px; border-radius: 12px; }
@@ -797,8 +817,9 @@
                         <div class="col-12">
                             <div class="teacher-section">
                                 <h2 class="jp-heading">Senseis <span class="jp-heading-jp">講師</span></h2>
-                                <div class="teachers">
-                                    <div class="teacher-card">
+                                <div class="teachers swiper jp-teacher-swiper">
+                                    <div class="swiper-wrapper">
+                                    <div class="teacher-card swiper-slide">
                                         <img src="./images/fatemee.jpg" alt="Fatemee Sensei" loading="lazy">
                                         <div class="teacher-info">
                                             <strong>Fatemee Sensei</strong>
@@ -806,7 +827,7 @@
                                             In Japan 18 years<br>MSc, The University of Tokyo<br>BBA, Ritsumeikan APU<br>Business Owner
                                         </div>
                                     </div>
-                                    <div class="teacher-card">
+                                    <div class="teacher-card swiper-slide">
                                         <img src="./images/fatin.jpg" alt="Fatin Sensei" loading="lazy">
                                         <div class="teacher-info">
                                             <strong>Fatin Sensei</strong>
@@ -814,7 +835,7 @@
                                             In Japan 7 years<br>Ritsumeikan APU<br>HSC, Jhenaidah Cadet College<br>Strategy Consultant
                                         </div>
                                     </div>
-                                    <div class="teacher-card">
+                                    <div class="teacher-card swiper-slide">
                                         <img src="./images/sajid.jpg" alt="Sajid Sensei" loading="lazy">
                                         <div class="teacher-info">
                                             <strong>Sajid Sensei</strong>
@@ -822,7 +843,7 @@
                                             In Japan 8 years<br>Ritsumeikan APU<br>HSC, Faujdarhat Cadet College<br>IT Consultant
                                         </div>
                                     </div>
-                                    <div class="teacher-card">
+                                    <div class="teacher-card swiper-slide">
                                         <img src="./images/saahir.jpg" alt="Saahir Sensei" loading="lazy">
                                         <div class="teacher-info">
                                             <strong>Saahir Sensei</strong>
@@ -830,7 +851,7 @@
                                             In Japan 7 years<br>Ritsumeikan APU<br>A Levels, Presidency International School<br>Recruitment Consultant
                                         </div>
                                     </div>
-                                    <div class="teacher-card">
+                                    <div class="teacher-card swiper-slide">
                                         <img src="./images/shakil.jpg" alt="Shakil Sensei" loading="lazy">
                                         <div class="teacher-info">
                                             <strong>Shakil Sensei</strong>
@@ -838,13 +859,14 @@
                                             In Japan 7 years<br>Ritsumeikan APU<br>HSC, Pabna Cadet College<br>Business Consultant
                                         </div>
                                     </div>
-                                    <div class="teacher-card">
+                                    <div class="teacher-card swiper-slide">
                                         <img src="./images/akimoto.jpg" alt="Akimoto Sensei" loading="lazy">
                                         <div class="teacher-info">
                                             <strong>Akimoto Sensei</strong>
                                             <span class="jp-name">秋元先生</span><br>
                                             Native Japanese Sensei<br>Speaking &amp; Pronunciation<br>Kanagawa, Japan
                                         </div>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
