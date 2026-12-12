@@ -485,30 +485,50 @@
             box-shadow: 0 9px 20px rgba(31, 36, 48, .07);
         }
 
-        .contmeta .tag.noWrap i {
-            display: inline-flex;
-            flex: 0 0 38px;
-            width: 38px;
-            height: 38px;
+        .contmeta .tag.noWrap .feature-art {
+            position: relative;
+            display: flex;
+            flex: 0 0 58px;
+            width: 58px;
+            height: 58px;
             align-items: center;
             justify-content: center;
             margin: 0;
-            border-radius: 12px;
-            color: var(--jp-red);
-            background: rgba(188, 0, 45, .075);
-            font-size: 16px;
+            border: 1px solid rgba(201, 162, 75, .18);
+            border-radius: 17px;
+            background: linear-gradient(145deg, #fff4f2, #fbe6e8);
+            font-size: 27px;
+            line-height: 1;
+            box-shadow: inset 0 -3px 0 rgba(188, 0, 45, .04);
         }
 
-        .contmeta .tag.noWrap .fa-play-circle,
-        .contmeta .tag.noWrap .fa-microphone-alt { color: #a36a00; background: rgba(201, 162, 75, .16); }
+        .feature-art > span:last-child {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 17px;
+            filter: drop-shadow(0 1px 1px rgba(255,255,255,.8));
+        }
 
-        .contmeta .tag.noWrap .fa-mobile-alt,
-        .contmeta .tag.noWrap .fa-file-alt { color: #447d74; background: rgba(89, 157, 143, .13); }
+        .feature-art::after {
+            content: "✓";
+            position: absolute;
+            right: -5px;
+            bottom: -5px;
+            display: grid;
+            width: 20px;
+            height: 20px;
+            place-items: center;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #c9435d;
+            color: #fff;
+            font: 700 11px/1 Arial, sans-serif;
+        }
 
-        .contmeta .tag.noWrap .fa-book-open,
-        .contmeta .tag.noWrap .fa-users { color: #6759a8; background: rgba(117, 101, 179, .12); }
-
-        .contmeta .tag.noWrap .fa-clipboard-check { color: #387c50; background: rgba(72, 153, 95, .13); }
+        .feature-art.gold { background: linear-gradient(145deg, #fff8e5, #f8edcd); }
+        .feature-art.mint { background: linear-gradient(145deg, #effaf5, #dff1e8); }
+        .feature-art.lavender { background: linear-gradient(145deg, #f6f1ff, #eae2fb); }
 
         @media (max-width: 600px) {
             #video .contmeta { grid-template-columns: 1fr; padding: 14px; gap: 9px; }
@@ -903,7 +923,7 @@
                                     এবং ডেডিকেটেড কমিউনিটি সহ সবকিছুই গুছানো পাবে একটি নির্দিষ্ট প্ল্যাটফর্মে।</p>
 
                                 <p>এবার আসি কোর্স ফিতে। এতসব প্রিমিয়াম ফিচার সমৃদ্ধ ইন্টারন্যাশনাল স্ট্যান্ডার্ডের এই কোর্সটির ফি
-                                    মাত্র <strong>১৫,০০০ টাকা, বইসহ!</strong> যেখানে বাংলাদেশে বর্তমানে এই ধরনের Japanese Language
+                                    মাত্র <strong>১৪,৯৮০ টাকা, বইসহ!</strong> যেখানে বাংলাদেশে বর্তমানে এই ধরনের Japanese Language
                                     Courses এর ফি ৩০ হাজার টাকা বা তারও বেশি। আমরা চেষ্টা করেছি সবার জন্য একদম রিজনেবল রাখার।</p>
 
                                 <p><strong>Course Features</strong><br>
@@ -1005,21 +1025,29 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-video" aria-hidden="true"></i> Live Classes from Japan
+                        <div class="tag noWrap"><span class="feature-art" aria-hidden="true"><span>🌸</span><span>🇯🇵</span></span> Live Classes Directly from Japan
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-play-circle" aria-hidden="true"></i> Pre-recorded Lessons
+                        <div class="tag noWrap"><span class="feature-art gold" aria-hidden="true"><span>🎓</span><span>🇯🇵</span></span> Experienced N2-Certified Japanese Teachers
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-microphone-alt" aria-hidden="true"></i> Native-Speaker Audio &amp; Video
+                        <div class="tag noWrap"><span class="feature-art gold" aria-hidden="true"><span>🎙️</span><span>💬</span></span> Native Japanese Sensei for Speaking &amp; Pronunciation
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Learning App (ACS App)
+                        <div class="tag noWrap"><span class="feature-art mint" aria-hidden="true"><span>📱</span><span>🇧🇩</span></span> Bangladesh’s First-Ever App-Based Japanese Language Course
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-book-open" aria-hidden="true"></i> Exclusive Course Book
+                        <div class="tag noWrap"><span class="feature-art lavender" aria-hidden="true"><span>🎟️</span><span>🔒</span></span> Special Private Batch with Limited Seats
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Regular Quizzes &amp; Practice
+                        <div class="tag noWrap"><span class="feature-art lavender" aria-hidden="true"><span>👥</span><span>💬</span></span> Dedicated Japanese Learning Community
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-file-alt" aria-hidden="true"></i> Lecture Sheets
+                        <div class="tag noWrap"><span class="feature-art mint" aria-hidden="true"><span>🤝</span><span>✨</span></span> Personalized Student Support &amp; Individual Guidance
                         </div>
-                        <div class="tag noWrap"><i class="fas fa-users" aria-hidden="true"></i> Private Learner Community
+                        <div class="tag noWrap"><span class="feature-art gold" aria-hidden="true"><span>💻</span><span>⚡</span></span> Interactive Live Learning Experience
+                        </div>
+                        <div class="tag noWrap"><span class="feature-art lavender" aria-hidden="true"><span>📚</span><span>📖</span></span> Complete Study Materials &amp; Course Books
+                        </div>
+                        <div class="tag noWrap"><span class="feature-art mint" aria-hidden="true"><span>🎓</span><span>🗾</span></span> Japan Higher Education &amp; Career Guidance
+                        </div>
+                        <div class="tag noWrap"><span class="feature-art gold" aria-hidden="true"><span>💼</span><span>🇯🇵</span></span> Job Preparation &amp; Career Opportunities in Japan
+                        </div>
+                        <div class="tag noWrap"><span class="feature-art" aria-hidden="true"><span>🗾</span><span>🌸</span></span> Japanese Language, Culture &amp; Lifestyle Learning
                         </div>
                         <div class="text-center" style="display: none;">
                             <button id="routine" class="btn btn-outline-primary mb-2"><i
