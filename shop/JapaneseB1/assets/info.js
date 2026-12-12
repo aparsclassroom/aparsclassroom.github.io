@@ -1,0 +1,12 @@
+const product = "JapaneseB1";
+const product2 = "JapaneseB1wbooks";
+const productName = "ACS × OPearl Japanese Language (N5) | Batch 01";
+const productName2 = "ACS × OPearl Japanese Language (N5) with Book | Batch 01";
+let productCode = "897";
+let productCode2 = "898";
+const fix = 20000;
+const pls = 15750;
+const pls2 = 16000;
+const init = 0;
+const Platform = "Online";
+const Platform2 = "Physical";
