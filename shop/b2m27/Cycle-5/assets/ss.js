@@ -101,3 +101,6 @@ document.getElementById('con6').innerHTML = `<i class="fas fa-file-alt" style="c
 document.getElementById('con7').innerHTML = `<i class="fab fa-facebook" style="color:#3b5998;"></i>&nbsp; Facebook Group`;
 document.getElementById('con8').innerHTML = `<i class="fas fa-comments" style="color:#17a2b8;"></i>&nbsp; Discussion Group`;
 
+
+// With-books sales are off for this cycle: only the without-books option is offered
+const booksSalesOff = true;

@@ -31,7 +31,8 @@ function getProductCodeFromURL() {
 }
 
 // Get product code from URL and set initial state
-const urlProductCode = getProductCodeFromURL();
+// booksSalesOff (set in a cycle's assets/ss.js) forces the without-books variant and hides the toggle
+const urlProductCode = (typeof booksSalesOff !== 'undefined' && booksSalesOff) ? productCode : getProductCodeFromURL();
 let productcode;
 
 // Set initial state based on URL product code
