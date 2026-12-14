@@ -1,5 +1,5 @@
 const product = "iba26";
-const productName = "ACS IBA BBA Admission Private Batch 2026";
+const productName = "ACS IBA+BUP Admission Private Batch 2026";
 const productCode = "811";
 const fix = 8000;
 const pls = 3000;
