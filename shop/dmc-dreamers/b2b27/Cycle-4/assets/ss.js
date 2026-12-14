@@ -72,5 +72,4 @@ Promise.all([
     .catch(err => {
         console.log("Enrollment fetch error:", err);
     });
-// With-books sales are off for this cycle: only the without-books option is offered
-const booksSalesOff = true;
+
